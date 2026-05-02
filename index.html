@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growth Company | Crescemos Negócios. Transformamos Resultados.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #020200;
+  --black2: #0a0900;
+  --card: #111000;
+  --card2: #181600;
+  --gold: #FFD700;
+  --gold2: #C8960C;
+  --gold3: #9A7200;
+  --gold-dim: #1e1800;
+  --silver: #E8E8E8;
+  --silver2: #A0A0A0;
+  --muted: #555;
+  --white: #fff;
+  --font-head: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --max: 1140px;
+  --radius: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--silver);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black2); }
+::-webkit-scrollbar-thumb { background: var(--gold2); border-radius: 4px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+  background: rgba(2,2,0,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200,150,12,0.2);
+  transition: all 0.3s;
+}
+
+.nav-logo {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--white); }
+
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--silver2);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--black);
+  padding: 0.5rem 1.4rem;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav-cta:hover { opacity: 0.88; transform: scale(1.03); }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 2px; background: var(--gold); border-radius: 2px; transition: all 0.3s; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 100px 2rem 4rem;
+}
+
+.hero-glow {
+  position: absolute; border-radius: 50%; pointer-events: none;
+}
+.hero-glow-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(200,150,12,0.12) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+}
+.hero-glow-2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%);
+  top: 20%; right: 10%;
+}
+.hero-glow-3 {
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(200,150,12,0.06) 0%, transparent 70%);
+  bottom: 20%; left: 8%;
+}
+
+/* grid dots */
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(200,150,12,0.15) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.4;
+}
+
+.hero-inner {
+  max-width: var(--max);
+  width: 100%;
+  text-align: center;
+  position: relative; z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(200,150,12,0.4);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0.4rem 1.2rem;
+  border-radius: 99px;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
+
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+.hero-title {
+  font-family: var(--font-head);
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+.hero-title .gold { color: var(--gold); }
+.hero-title .outline {
+  -webkit-text-stroke: 2px var(--gold2);
+  color: transparent;
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 300;
+  color: var(--silver2);
+  margin: 1.5rem 0 2.5rem;
+  font-style: italic;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-btns {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--black);
+  padding: 0.9rem 2.2rem;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: all 0.25s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: #ffe44d; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,215,0,0.25); }
+
+.btn-secondary {
+  border: 1px solid rgba(200,150,12,0.5);
+  color: var(--gold);
+  padding: 0.9rem 2.2rem;
+  border-radius: 99px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.25s;
+  background: transparent;
+}
+.btn-secondary:hover { background: var(--gold-dim); border-color: var(--gold); }
+
+.hero-stats {
+  display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+  margin-top: 4rem;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: var(--font-head);
+  font-size: 2.8rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label { font-size: 0.8rem; color: var(--silver2); letter-spacing: 1px; text-transform: uppercase; margin-top: 0.2rem; }
+
+.hero-scroll {
+  margin-top: 3rem;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: var(--muted); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+  animation: fadeUp 0.8s 0.5s ease both;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold2), transparent);
+  animation: scrollDown 1.5s ease-in-out infinite;
+}
+@keyframes scrollDown { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── SECTION BASE ── */
+section { padding: 6rem 2rem; }
+.container { max-width: var(--max); margin: 0 auto; }
+
+.section-label {
+  font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::before { content:''; flex:0 0 24px; height:1px; background:var(--gold2); }
+
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  letter-spacing: 1px;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.section-title .gold { color: var(--gold); }
+
+.section-desc {
+  color: var(--silver2);
+  font-size: 1.05rem;
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* ── SOBRE ── */
+#sobre { background: var(--black2); }
+
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  margin-top: 3.5rem;
+}
+
+.sobre-text p {
+  color: var(--silver2); font-size: 1rem; line-height: 1.8; margin-bottom: 1.2rem;
+}
+.sobre-text strong { color: var(--gold); font-weight: 600; }
+
+.sobre-cards { display: flex; flex-direction: column; gap: 1rem; }
+
+.founder-card {
+  background: var(--card);
+  border: 1px solid rgba(200,150,12,0.15);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.founder-card:hover { border-color: rgba(255,215,0,0.35); transform: translateX(4px); }
+
+.founder-avatar {
+  width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head); font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+.avatar-gold { background: rgba(200,150,12,0.2); color: var(--gold); border: 1px solid var(--gold2); }
+.avatar-silver { background: rgba(200,200,200,0.1); color: var(--silver); border: 1px solid rgba(200,200,200,0.3); }
+
+.founder-info h3 { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+.founder-info p { font-size: 0.85rem; color: var(--silver2); margin-bottom: 0.5rem; }
+.founder-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag {
+  font-size: 0.7rem; padding: 2px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(200,150,12,0.3);
+  color: var(--gold2);
+  background: var(--gold-dim);
+}
+
+/* ── SERVICOS ── */
+#servicos { background: var(--black); }
+
+.servicos-tabs {
+  display: flex; gap: 0.5rem; flex-wrap: wrap;
+  margin: 2.5rem 0 2rem;
+  border-bottom: 1px solid rgba(200,150,12,0.15);
+  padding-bottom: 0;
+}
+.tab-btn {
+  background: none; border: none; cursor: pointer;
+  font-family: var(--font-body); font-size: 0.85rem; font-weight: 500;
+  color: var(--silver2); padding: 0.7rem 1.2rem;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s; white-space: nowrap;
+  letter-spacing: 0.3px; text-transform: uppercase;
+  position: relative; bottom: -1px;
+}
+.tab-btn:hover { color: var(--gold); }
+.tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+
+.service-intro h2 {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--white); letter-spacing: 1px;
+  margin-bottom: 0.8rem; line-height: 1;
+}
+.service-intro .color-bar {
+  width: 48px; height: 3px; border-radius: 2px; margin-bottom: 1.2rem;
+}
+.service-intro p { color: var(--silver2); font-size: 1rem; line-height: 1.75; margin-bottom: 1.5rem; }
+
+.service-tag {
+  display: inline-block;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 0.35rem 1rem;
+  border-radius: 99px; margin-bottom: 1.8rem;
+}
+
+.service-detail h4 {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+}
+
+.cap-list { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+.cap-item {
+  background: var(--card);
+  border: 1px solid rgba(200,150,12,0.1);
+  border-left-width: 3px;
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  transition: background 0.2s, transform 0.2s;
+}
+.cap-item:hover { background: var(--card2); transform: translateX(3px); }
+.cap-item strong { display: block; color: var(--white); font-size: 0.9rem; margin-bottom: 0.2rem; }
+.cap-item span { color: var(--silver2); font-size: 0.83rem; }
+
+.result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.result-item {
+  background: var(--gold-dim);
+  border: 1px solid rgba(200,150,12,0.2);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.82rem; color: var(--silver2);
+  display: flex; align-items: flex-start; gap: 6px;
+}
+.result-item::before { content: '+'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+/* ── COMO FUNCIONA ── */
+#processo { background: var(--black2); }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0; margin-top: 3.5rem; position: relative;
+}
+.steps::before {
+  content: '';
+  position: absolute; top: 30px; left: 10%; right: 10%;
+  height: 1px; background: linear-gradient(to right, transparent, var(--gold2), transparent);
+}
+
+.step { text-align: center; padding: 0 1rem; position: relative; }
+.step-num {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--card); border: 2px solid var(--gold2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head); font-size: 1.4rem; color: var(--gold);
+  margin: 0 auto 1.2rem; position: relative; z-index: 1;
+  transition: all 0.3s;
+}
+.step:hover .step-num { background: var(--gold); color: var(--black); transform: scale(1.1); }
+.step h3 { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem; }
+.step p { font-size: 0.82rem; color: var(--silver2); line-height: 1.5; }
+
+/* ── PACOTES ── */
+#pacotes { background: var(--black); }
+
+.pacotes-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1.5rem; margin-top: 3.5rem;
+}
+
+.pacote {
+  background: var(--card);
+  border: 1px solid rgba(200,150,12,0.12);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex; flex-direction: column;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.pacote::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--gold2); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.pacote:hover::before { transform: scaleX(1); }
+.pacote:hover { transform: translateY(-4px); border-color: rgba(200,150,12,0.3); }
+
+.pacote.featured {
+  background: var(--gold-dim);
+  border-color: var(--gold2);
+}
+.pacote.featured::before { transform: scaleX(1); background: var(--gold); }
+
+.pacote-badge {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--black);
+  background: var(--gold); padding: 0.25rem 0.8rem;
+  border-radius: 99px; align-self: flex-start; margin-bottom: 1.2rem;
+}
+.pacote-name { font-family: var(--font-head); font-size: 1.6rem; letter-spacing: 1px; color: var(--white); margin-bottom: 0.5rem; }
+.pacote-price { font-family: var(--font-head); font-size: 3rem; color: var(--gold); line-height: 1; }
+.pacote-per { font-size: 0.85rem; color: var(--silver2); margin-bottom: 1.5rem; }
+.pacote-divider { height: 1px; background: rgba(200,150,12,0.15); margin: 1.2rem 0; }
+.pacote-items { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; margin-bottom: 1.8rem; }
+.pacote-items li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.88rem; color: var(--silver2); }
+.pacote-items li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+.pacote-btn {
+  display: block; text-align: center; text-decoration: none;
+  padding: 0.85rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem;
+  letter-spacing: 0.5px; transition: all 0.2s;
+}
+.btn-gold { background: var(--gold); color: var(--black); }
+.btn-gold:hover { background: #ffe44d; }
+.btn-outline { border: 1px solid var(--gold2); color: var(--gold); }
+.btn-outline:hover { background: var(--gold-dim); }
+
+/* ── CONTATO ── */
+#contato { background: var(--black2); }
+
+.contato-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; margin-top: 3.5rem; align-items: start;
+}
+
+.contato-info p { color: var(--silver2); font-size: 1rem; line-height: 1.75; margin-bottom: 2rem; }
+
+.contato-cards { display: flex; flex-direction: column; gap: 1rem; }
+.contato-card {
+  background: var(--card); border: 1px solid rgba(200,150,12,0.15);
+  border-radius: 10px; padding: 1.2rem 1.4rem;
+  display: flex; align-items: center; gap: 1rem;
+  text-decoration: none; transition: all 0.25s;
+}
+.contato-card:hover { border-color: var(--gold2); transform: translateX(4px); }
+.contato-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--gold-dim); border: 1px solid var(--gold2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.contato-card-text h4 { font-size: 0.78rem; color: var(--gold2); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.1rem; }
+.contato-card-text p { font-size: 0.95rem; color: var(--silver); margin: 0; }
+
+.form-box {
+  background: var(--card); border: 1px solid rgba(200,150,12,0.15);
+  border-radius: var(--radius); padding: 2rem;
+}
+.form-box h3 { font-family: var(--font-head); font-size: 1.8rem; color: var(--white); margin-bottom: 0.4rem; letter-spacing: 1px; }
+.form-box p { color: var(--silver2); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--gold2); margin-bottom: 0.4rem; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; background: var(--black2); border: 1px solid rgba(200,150,12,0.2);
+  border-radius: 8px; padding: 0.75rem 1rem;
+  color: var(--silver); font-family: var(--font-body); font-size: 0.9rem;
+  transition: border-color 0.2s; resize: vertical;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--gold2);
+}
+.form-group select option { background: var(--black2); }
+.form-submit {
+  width: 100%; padding: 1rem;
+  background: var(--gold); color: var(--black);
+  border: none; border-radius: 8px; font-weight: 700;
+  font-family: var(--font-body); font-size: 1rem;
+  cursor: pointer; transition: all 0.25s; letter-spacing: 0.5px;
+}
+.form-submit:hover { background: #ffe44d; transform: translateY(-2px); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(200,150,12,0.15);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+.footer-logo { font-family: var(--font-head); font-size: 1.8rem; letter-spacing: 2px; color: var(--gold); margin-bottom: 0.5rem; }
+footer p { color: var(--muted); font-size: 0.82rem; }
+
+/* ── MOBILE ── */
+@media(max-width: 900px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: rgba(2,2,0,0.98); flex-direction: column;
+    align-items: center; justify-content: center; gap: 2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: var(--font-head); font-size: 2rem; color: var(--white); text-decoration: none; letter-spacing: 2px; }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu .m-cta { background: var(--gold); color: var(--black); padding: 0.8rem 2.5rem; border-radius: 99px; font-size: 1.2rem; }
+
+  .sobre-grid, .contato-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .tab-panel.active { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .steps::before { display: none; }
+  .pacotes-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .result-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre">Sobre</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#processo">Como Funciona</a>
+  <a href="#pacotes">Pacotes</a>
+  <a href="#contato" class="m-cta">Fale Conosco</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo"><span>GROWTH</span> COMPANY</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#processo">Como Funciona</a></li>
+    <li><a href="#pacotes">Pacotes</a></li>
+  </ul>
+  <a href="#contato" class="nav-cta">Diagnóstico Grátis</a>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-glow hero-glow-3"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Consultoria & Gestão Digital</div>
+    <h1 class="hero-title">
+      CRESCEMOS<br>
+      <span class="gold">NEGÓCIOS.</span><br>
+      <span class="outline">TRANSFORMAMOS</span><br>RESULTADOS.
+    </h1>
+    <p class="hero-subtitle">Estratégia real para pequenas e médias empresas que querem crescer de verdade.</p>
+    <div class="hero-btns">
+      <a href="#contato" class="btn-primary">Diagnóstico Gratuito →</a>
+      <a href="#servicos" class="btn-secondary">Conheça os Serviços</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label">Áreas de atuação</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Foco em resultado</div></div>
+      <div class="stat"><div class="stat-num">2</div><div class="stat-label">Especialistas dedicados</div></div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Role para baixo</span>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container">
+    <div class="section-label">Quem Somos</div>
+    <h2 class="section-title">Experiência real.<br><span class="gold">Resultados concretos.</span></h2>
+    <div class="sobre-grid">
+      <div class="sobre-text">
+        <p>A <strong>Growth Company</strong> nasceu da união de dois profissionais com histórico comprovado em marketing digital, gestão empresarial e operações comerciais.</p>
+        <p>Somos uma consultoria <strong>híbrida</strong> — atendemos presencialmente e online — focada em pequenas e médias empresas que querem crescer com estratégia e resultado real.</p>
+        <p>Diferente de agências que vendem só marketing ou consultorias que falam só de gestão, a Growth Company faz os <strong>dois ao mesmo tempo</strong>, com mão na massa e acompanhamento de perto.</p>
+        <p>Nossa missão é simples: <strong>fazer o seu negócio crescer</strong>, com planejamento sólido, execução eficiente e números reais para provar.</p>
+      </div>
+      <div class="sobre-cards">
+        <div class="founder-card">
+          <div class="founder-avatar avatar-gold">SO</div>
+          <div class="founder-info">
+            <h3>Sócio Operacional</h3>
+            <p>Especialista em Operações Digitais</p>
+            <div class="founder-tags">
+              <span class="tag">Tráfego Pago</span>
+              <span class="tag">E-commerce</span>
+              <span class="tag">Estoque</span>
+              <span class="tag">Licitação</span>
+              <span class="tag">Finanças</span>
+            </div>
+          </div>
+        </div>
+        <div class="founder-card">
+          <div class="founder-avatar avatar-silver">SE</div>
+          <div class="founder-info">
+            <h3>Sócio Estratégico</h3>
+            <p>Administrador de Empresas (Graduado)</p>
+            <div class="founder-tags">
+              <span class="tag">Gestão</span>
+              <span class="tag">Planejamento</span>
+              <span class="tag">Financeiro</span>
+              <span class="tag">Processos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="container">
+    <div class="section-label">O Que Oferecemos</div>
+    <h2 class="section-title">Nossos <span class="gold">Serviços</span></h2>
+    <p class="section-desc">Clique em cada serviço para entender tudo que somos capazes de fazer pelo seu negócio.</p>
+
+    <div class="servicos-tabs">
+      <button class="tab-btn active" onclick="showTab('trafego')">Tráfego Pago</button>
+      <button class="tab-btn" onclick="showTab('instagram')">Instagram</button>
+      <button class="tab-btn" onclick="showTab('design')">Identidade Visual</button>
+      <button class="tab-btn" onclick="showTab('ecommerce')">Loja Online</button>
+      <button class="tab-btn" onclick="showTab('financeiro')">Financeiro</button>
+      <button class="tab-btn" onclick="showTab('estoque')">Estoque</button>
+      <button class="tab-btn" onclick="showTab('licitacao')">Licitação</button>
+    </div>
+
+    <!-- TRÁFEGO PAGO -->
+    <div class="tab-panel active" id="tab-trafego">
+      <div class="service-intro">
+        <div class="service-tag" style="background:rgba(184,134,11,0.2);color:#FFD700;border:1px solid rgba(184,134,11,0.4)">Meta Ads & Google Ads</div>
+        <div class="color-bar" style="background:#FFD700"></div>
+        <h2>Tráfego Pago</h2>
+        <p>Gerenciamos campanhas pagas para colocar seu negócio na frente de quem já quer comprar o que você vende — de forma previsível e escalável.</p>
+        <p>Não é só criar anúncio. É <strong style="color:var(--gold)">estratégia completa</strong>: público certo, criativo certo, verba no lugar certo e resultado que você consegue medir.</p>
+        <div class="result-grid">
+          <div class="result-item">Mais clientes novos todo mês de forma previsível</div>
+          <div class="result-item">Redução do custo por aquisição de cliente</div>
+          <div class="result-item">Vendas sem depender só de indicação</div>
+          <div class="result-item">Clareza total do retorno do investimento</div>
+          <div class="result-item">Escala — mais verba, mais vendas</div>
+          <div class="result-item">Visibilidade da marca para o público certo</div>
+        </div>
+      </div>
+      <div class="service-detail">
+        <h4>O que fazemos por você</h4>
+        <div class="cap-list">
+          <div class="cap-item" style="border-left-color:#FFD700"><strong>Criação de campanhas do zero</strong><span>Estruturamos tudo: objetivo, público, orçamento, criativos e configurações técnicas</span></div>
+          <div class="cap-item" style="border-left-color:#FFD700"><strong>Segmentação de público ideal</strong><span>Definimos quem ver o anúncio por idade, cidade, interesse, comportamento de compra e muito mais</span></div>
+          <div class="cap-item" style="border-left-color:#FFD700"><strong>Criação de anúncios que vendem</strong><span>Textos persuasivos, criativos impactantes e testes A/B para descobrir o que performa melhor</span></div>
+          <div class="cap-item" style="border-left-color:#FFD700"><strong>Remarketing estratégico</strong><span>Recapturamos quem visitou sua página mas não comprou — aumenta a conversão sem gastar mais</span></div>
+          <div class="cap-item" style="border-left-color:#FFD700"><strong>Gestão e otimização contínua</strong><span>Monitoramos diariamente e ajustamos o que não está performando para extrair o máximo</span></div>
+          <div class="cap-item" style="border-left-color:#FFD700"><strong>Relatório mensal com números reais</strong><span>Alcance, cliques, custo por resultado, ROI — tudo transparente e em linguagem simples</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM -->
+    <div class="tab-panel" id="tab-instagram">
+      <div class="service-intro">
+        <div class="service-tag" style="background:rgba(46,125,50,0.2);color:#4caf50;border:1px solid rgba(46,125,50,0.4)">Gestão de Redes Sociais</div>
+        <div class="color-bar" style="background:#4caf50"></div>
+        <h2>Instagram Profissional</h2>
+        <p>Transformamos o Instagram da empresa em uma vitrine que gera autoridade, atrai clientes qualificados e converte seguidores em compradores reais.</p>
+        <p>Chega de postar no improviso. É <strong style="color:#4caf50">estratégia, consistência e resultado</strong> em cada publicação.</p>
+        <div class="result-grid">
+          <div class="result-item">Perfil com aparência profissional e credível</div>
+          <div class="result-item">Crescimento orgânico de seguidores qualificados</div>
+          <div class="result-item">Mais mensagens de clientes em potencial</div>
+          <div class="result-item">Autoridade e reconhecimento de marca local</div>
+          <div class="result-item">Conteúdo constante sem sobrecarregar o dono</div>
+          <div class="result-item">Instagram que vende — não só publica</div>
+        </div>
+      </div>
+      <div class="service-detail">
+        <h4>O que fazemos por você</h4>
+        <div class="cap-list">
+          <div class="cap-item" style="border-left-color:#4caf50"><strong>Otimização completa do perfil</strong><span>Bio estratégica, foto de perfil, destaques e link na bio configurados para converter visitas</span></div>
+          <div class="cap-item" style="border-left-color:#4caf50"><strong>Calendário de conteúdo mensal</strong><span>Planejamento semanal com temas, formatos e horários de publicação ideais para seu público</span></div>
+          <div class="cap-item" style="border-left-color:#4caf50"><strong>Criação de posts, Reels e Stories</strong><span>Artes profissionais e vídeos alinhados com a identidade visual da marca</span></div>
+          <div class="cap-item" style="border-left-color:#4caf50"><strong>Legendas e hashtags estratégicas</strong><span>Textos que engajam e hashtags que ampliam o alcance para além dos seguidores atuais</span></div>
+          <div class="cap-item" style="border-left-color:#4caf50"><strong>Gestão de comentários e DMs</strong><span>Respondemos e interagimos para fortalecer o relacionamento e não perder nenhuma venda</span></div>
+          <div class="cap-item" style="border-left-color:#4caf50"><strong>Análise de métricas mensais</strong><span>Acompanhamento de alcance, salvamentos, taxa de engajamento e crescimento de seguidores</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESIGN -->
+    <div class="tab-panel" id="tab-design">
+      <div class="service-intro">
+        <div class="service-tag" style="background:rgba(21,101,192,0.2);color:#42a5f5;border:1px solid rgba(21,101,192,0.4)">Branding & Design</div>
+        <div class="color-bar" style="background:#42a5f5"></div>
+        <h2>Identidade Visual</h2>
+        <p>Criamos a identidade visual completa da sua empresa para que ela transmita profissionalismo, seja lembrada pelo público e valha mais na percepção do cliente.</p>
+        <p>Uma marca bem feita <strong style="color:#42a5f5">aumenta o preço que o cliente aceita pagar</strong>. Aparência é estratégia.</p>
+        <div class="result-grid">
+          <div class="result-item">Marca profissional que gera confiança</div>
+          <div class="result-item">Diferenciação clara dos concorrentes</div>
+          <div class="result-item">Comunicação consistente em todos os canais</div>
+          <div class="result-item">Materiais prontos para vendas e marketing</div>
+          <div class="result-item">Percepção de valor elevada pelo cliente</div>
+          <div class="result-item">Identidade que representa seu negócio</div>
+        </div>
+      </div>
+      <div class="service-detail">
+        <h4>O que fazemos por você</h4>
+        <div class="cap-list">
+          <div class="cap-item" style="border-left-color:#42a5f5"><strong>Identidade visual completa</strong><span>Logo, paleta de cores, tipografia e manual de marca para uso em todos os canais</span></div>
+          <div class="cap-item" style="border-left-color:#42a5f5"><strong>Materiais impressos</strong><span>Cartão de visita, cardápio, flyer, banner, adesivos e qualquer material físico</span></div>
+          <div class="cap-item" style="border-left-color:#42a5f5"><strong>Templates para redes sociais</strong><span>Posts, Stories e capas de destaques no padrão da marca — prontos para usar</span></div>
+          <div class="cap-item" style="border-left-color:#42a5f5"><strong>Materiais de vendas</strong><span>Apresentações, propostas comerciais, catálogos de produtos e kits de mídia</span></div>
+          <div class="cap-item" style="border-left-color:#42a5f5"><strong>Comunicação visual física</strong><span>Placas, fachadas, uniformes, embalagens e sinalização do ponto de venda</span></div>
+          <div class="cap-item" style="border-left-color:#42a5f5"><strong>Padronização completa</strong><span>Garantimos que toda comunicação da empresa transmita a mesma identidade e profissionalismo</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ECOMMERCE -->
+    <div class="tab-panel" id="tab-ecommerce">
+      <div class="service-intro">
+        <div class="service-tag" style="background:rgba(106,27,154,0.2);color:#ce93d8;border:1px solid rgba(106,27,154,0.4)">Vendas Online</div>
+        <div class="color-bar" style="background:#ce93d8"></div>
+        <h2>Loja Online</h2>
+        <p>Criamos e gerenciamos sua loja virtual completa para que você venda 24 horas por dia, para toda a cidade, estado ou Brasil — sem depender de vendedor presencial.</p>
+        <p>Seu negócio <strong style="color:#ce93d8">vendendo enquanto você dorme</strong>. Esse é o objetivo.</p>
+        <div class="result-grid">
+          <div class="result-item">Vendas 24h mesmo com loja física fechada</div>
+          <div class="result-item">Alcance além da sua cidade</div>
+          <div class="result-item">Menos dependência de vendedores presenciais</div>
+          <div class="result-item">Histórico completo de pedidos e clientes</div>
+          <div class="result-item">Facilidade de compra que aumenta conversão</div>
+          <div class="result-item">Novo canal de receita sem custo fixo alto</div>
+        </div>
+      </div>
+      <div class="service-detail">
+        <h4>O que fazemos por você</h4>
+        <div class="cap-list">
+          <div class="cap-item" style="border-left-color:#ce93d8"><strong>Criação da loja do zero</strong><span>Montagem completa em Nuvemshop, Shopify ou WooCommerce conforme seu perfil de negócio</span></div>
+          <div class="cap-item" style="border-left-color:#ce93d8"><strong>Cadastro profissional de produtos</strong><span>Fotos otimizadas, descrições persuasivas, preços e variações de cor/tamanho</span></div>
+          <div class="cap-item" style="border-left-color:#ce93d8"><strong>Configuração de pagamentos</strong><span>Pix, cartão de crédito, boleto — tudo funcionando e seguro para o cliente comprar</span></div>
+          <div class="cap-item" style="border-left-color:#ce93d8"><strong>Integração logística</strong><span>Frete automático com Correios e transportadoras calculado na hora da compra</span></div>
+          <div class="cap-item" style="border-left-color:#ce93d8"><strong>SEO da loja</strong><span>Otimização para aparecer no Google quando o cliente busca o produto que você vende</span></div>
+          <div class="cap-item" style="border-left-color:#ce93d8"><strong>Gestão e manutenção contínua</strong><span>Atualização de produtos, promoções, banners e ajustes para maximizar conversão</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINANCEIRO -->
+    <div class="tab-panel" id="tab-financeiro">
+      <div class="service-intro">
+        <div class="service-tag" style="background:rgba(183,28,28,0.2);color:#ef9a9a;border:1px solid rgba(183,28,28,0.4)">Gestão Financeira</div>
+        <div class="color-bar" style="background:#ef9a9a"></div>
+        <h2>Gestão Financeira</h2>
+        <p>Organizamos as finanças da empresa do zero — contas a pagar e receber, fluxo de caixa, relatórios reais — para que você saiba exatamente onde está o dinheiro.</p>
+        <p>A maioria das PMEs não sabe se <strong style="color:#ef9a9a">está lucrando de verdade</strong>. A gente descobre e resolve.</p>
+        <div class="result-grid">
+          <div class="result-item">Clareza total sobre o lucro real do negócio</div>
+          <div class="result-item">Eliminação de surpresas financeiras no mês</div>
+          <div class="result-item">Redução de custos sem perder qualidade</div>
+          <div class="result-item">Base sólida para solicitar crédito</div>
+          <div class="result-item">Separação das finanças pessoais e empresariais</div>
+          <div class="result-item">Decisões baseadas em dados reais</div>
+        </div>
+      </div>
+      <div class="service-detail">
+        <h4>O que fazemos por você</h4>
+        <div class="cap-list">
+          <div class="cap-item" style="border-left-color:#ef9a9a"><strong>Controle de contas a pagar</strong><span>Organização e acompanhamento de todos os compromissos financeiros com alertas de vencimento</span></div>
+          <div class="cap-item" style="border-left-color:#ef9a9a"><strong>Controle de contas a receber</strong><span>Gestão de recebimentos, inadimplência e processo de cobrança estruturado</span></div>
+          <div class="cap-item" style="border-left-color:#ef9a9a"><strong>Fluxo de caixa projetado</strong><span>Previsão de entradas e saídas para os próximos 30 a 90 dias — sem surpresas</span></div>
+          <div class="cap-item" style="border-left-color:#ef9a9a"><strong>Relatório de resultado (DRE)</strong><span>Demonstrativo simples e claro: o negócio está lucrando ou não? Quanto? Por quê?</span></div>
+          <div class="cap-item" style="border-left-color:#ef9a9a"><strong>Análise e redução de custos</strong><span>Identificamos gastos desnecessários e onde está vazando dinheiro sem o dono perceber</span></div>
+          <div class="cap-item" style="border-left-color:#ef9a9a"><strong>Planejamento financeiro</strong><span>Metas de faturamento, plano de ação para atingi-las e acompanhamento mensal</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESTOQUE -->
+    <div class="tab-panel" id="tab-estoque">
+      <div class="service-intro">
+        <div class="service-tag" style="background:rgba(0,105,92,0.2);color:#4db6ac;border:1px solid rgba(0,105,92,0.4)">Estoque & Perdas</div>
+        <div class="color-bar" style="background:#4db6ac"></div>
+        <h2>Gestão de Estoque & Prevenção de Perdas</h2>
+        <p>Implementamos controles eficientes para que você saiba exatamente o que tem, o que vende, o que desaparece — e quanto tudo isso está custando.</p>
+        <p><strong style="color:#4db6ac">Perda não controlada corrói sua margem</strong> em silêncio. A gente descobre e elimina.</p>
+        <div class="result-grid">
+          <div class="result-item">Fim das rupturas de estoque e vendas perdidas</div>
+          <div class="result-item">Redução de capital parado em produtos parados</div>
+          <div class="result-item">Identificação e eliminação de desvios e furtos</div>
+          <div class="result-item">Compras mais inteligentes e com melhor preço</div>
+          <div class="result-item">Visibilidade total do que tem e onde está</div>
+          <div class="result-item">Menos desperdício e mais margem de lucro</div>
+        </div>
+      </div>
+      <div class="service-detail">
+        <h4>O que fazemos por você</h4>
+        <div class="cap-list">
+          <div class="cap-item" style="border-left-color:#4db6ac"><strong>Inventário completo</strong><span>Levantamento e cadastro de todos os produtos com classificação por categoria e valor</span></div>
+          <div class="cap-item" style="border-left-color:#4db6ac"><strong>Implantação de sistema de controle</strong><span>Sistema simples de entrada e saída que qualquer funcionário consegue operar</span></div>
+          <div class="cap-item" style="border-left-color:#4db6ac"><strong>Curva ABC de produtos</strong><span>Identificamos quais produtos dão mais lucro, quais giram mais e quais são prejuízo</span></div>
+          <div class="cap-item" style="border-left-color:#4db6ac"><strong>Prevenção de perdas</strong><span>Mapeamos pontos de desvio, quebra e vencimento e criamos barreiras de controle</span></div>
+          <div class="cap-item" style="border-left-color:#4db6ac"><strong>Ponto de reposição ideal</strong><span>Definimos quando e quanto repor cada produto para nunca faltar e nunca sobrar</span></div>
+          <div class="cap-item" style="border-left-color:#4db6ac"><strong>Relatório mensal de estoque</strong><span>Posição atual, giro de produtos, itens parados e perdas do período com análise</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LICITAÇÃO -->
+    <div class="tab-panel" id="tab-licitacao">
+      <div class="service-intro">
+        <div class="service-tag" style="background:rgba(245,127,23,0.2);color:#ffb74d;border:1px solid rgba(245,127,23,0.4)">Setor Público</div>
+        <div class="color-bar" style="background:#ffb74d"></div>
+        <h2>Licitações Públicas</h2>
+        <p>Ajudamos sua empresa a participar de licitações governamentais — o maior comprador do Brasil — e faturar com contratos públicos de forma legal e recorrente.</p>
+        <p>O governo compra <strong style="color:#ffb74d">bilhões por ano</strong> de pequenas e médias empresas. Seu negócio pode ser um dos fornecedores.</p>
+        <div class="result-grid">
+          <div class="result-item">Acesso ao maior comprador do Brasil</div>
+          <div class="result-item">Contratos com pagamento garantido</div>
+          <div class="result-item">Receita recorrente e previsível</div>
+          <div class="result-item">Diferenciação frente a concorrentes</div>
+          <div class="result-item">Empresa habilitada nos portais governamentais</div>
+          <div class="result-item">Propostas competitivas e dentro das regras</div>
+        </div>
+      </div>
+      <div class="service-detail">
+        <h4>O que fazemos por você</h4>
+        <div class="cap-list">
+          <div class="cap-item" style="border-left-color:#ffb74d"><strong>Análise de elegibilidade</strong><span>Verificamos se sua empresa está apta para participar e o que precisa regularizar</span></div>
+          <div class="cap-item" style="border-left-color:#ffb74d"><strong>Cadastro nos portais</strong><span>Habilitação no PNCP, Compras.gov e portais municipais e estaduais</span></div>
+          <div class="cap-item" style="border-left-color:#ffb74d"><strong>Monitoramento de oportunidades</strong><span>Acompanhamos editais que combinam com o perfil do seu negócio e te avisamos</span></div>
+          <div class="cap-item" style="border-left-color:#ffb74d"><strong>Elaboração de propostas</strong><span>Montamos propostas competitivas dentro das exigências do edital para maximizar chances</span></div>
+          <div class="cap-item" style="border-left-color:#ffb74d"><strong>Gestão da documentação</strong><span>Certidões, atestados e documentos sempre atualizados para participar sem impedimentos</span></div>
+          <div class="cap-item" style="border-left-color:#ffb74d"><strong>Acompanhamento do processo</strong><span>Estamos com você do edital até a assinatura do contrato e primeiros pagamentos</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="processo">
+  <div class="container">
+    <div class="section-label">Metodologia</div>
+    <h2 class="section-title">Como <span class="gold">Trabalhamos</span></h2>
+    <p class="section-desc">Processo claro, prazos definidos e resultado mensurável em cada etapa.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Diagnóstico</h3>
+        <p>Mapeamos marketing, financeiro, operação e processos — presencialmente ou online. Grátis.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Plano de Ação</h3>
+        <p>Entregamos um plano personalizado com metas claras, prazos e indicadores de resultado.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Execução</h3>
+        <p>Colocamos a mão na massa — campanhas, processos, financeiro. Acompanhamento próximo.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Monitoramento</h3>
+        <p>Relatórios mensais com resultados reais e ajustes contínuos para maximizar cada real.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <h3>Escala</h3>
+        <p>Com resultados validados, expandimos as estratégias para o próximo nível de crescimento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACOTES -->
+<section id="pacotes">
+  <div class="container">
+    <div class="section-label">Investimento</div>
+    <h2 class="section-title">Pacotes de <span class="gold">Consultoria</span></h2>
+    <p class="section-desc">Escolha o plano ideal para a fase do seu negócio. Todos incluem diagnóstico gratuito.</p>
+    <div class="pacotes-grid">
+      <div class="pacote">
+        <div class="pacote-name">START</div>
+        <div class="pacote-price">R$ 800</div>
+        <div class="pacote-per">/mês · contrato mínimo 3 meses</div>
+        <div class="pacote-divider"></div>
+        <ul class="pacote-items">
+          <li>1 área de consultoria à escolha</li>
+          <li>Diagnóstico inicial completo</li>
+          <li>Plano de ação personalizado</li>
+          <li>Relatório mensal de resultados</li>
+          <li>Suporte via WhatsApp</li>
+          <li>2 reuniões por mês</li>
+        </ul>
+        <a href="#contato" class="pacote-btn btn-outline">Começar Agora</a>
+      </div>
+      <div class="pacote featured">
+        <div class="pacote-badge">Mais Popular</div>
+        <div class="pacote-name">PRO</div>
+        <div class="pacote-price">R$ 1.500</div>
+        <div class="pacote-per">/mês · contrato mínimo 3 meses</div>
+        <div class="pacote-divider"></div>
+        <ul class="pacote-items">
+          <li>2 áreas de consultoria (Marketing + Financeiro)</li>
+          <li>Diagnóstico inicial completo</li>
+          <li>Plano de ação personalizado</li>
+          <li>Relatório quinzenal de resultados</li>
+          <li>Suporte prioritário</li>
+          <li>4 reuniões por mês</li>
+          <li>Acesso a ferramentas de gestão</li>
+        </ul>
+        <a href="#contato" class="pacote-btn btn-gold">Contratar Agora</a>
+      </div>
+      <div class="pacote">
+        <div class="pacote-name">PREMIUM</div>
+        <div class="pacote-price">R$ 2.500</div>
+        <div class="pacote-per">/mês · contrato mínimo 3 meses</div>
+        <div class="pacote-divider"></div>
+        <ul class="pacote-items">
+          <li>Todas as áreas de consultoria</li>
+          <li>Gestão completa do negócio</li>
+          <li>Relatório semanal de resultados</li>
+          <li>Suporte dedicado e prioritário</li>
+          <li>Reuniões ilimitadas</li>
+          <li>Acesso a todas as ferramentas</li>
+          <li>Participação em licitações públicas</li>
+        </ul>
+        <a href="#contato" class="pacote-btn btn-outline">Contratar Agora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="container">
+    <div class="section-label">Fale Conosco</div>
+    <h2 class="section-title">Agende seu <span class="gold">Diagnóstico Gratuito</span></h2>
+    <div class="contato-grid">
+      <div class="contato-info">
+        <p>Primeira reunião é por nossa conta. Visitamos sua empresa, mapeamos tudo e mostramos exatamente onde podemos ajudar — sem compromisso e sem enrolação.</p>
+        <div class="contato-cards">
+          <a href="https://wa.me/5517999999999" class="contato-card">
+            <div class="contato-icon">📱</div>
+            <div class="contato-card-text"><h4>WhatsApp</h4><p>(17) 9 9999-9999</p></div>
+          </a>
+          <a href="https://instagram.com/growthcompany" class="contato-card">
+            <div class="contato-icon">📷</div>
+            <div class="contato-card-text"><h4>Instagram</h4><p>@growthcompany</p></div>
+          </a>
+          <a href="mailto:contato@growthcompany.com.br" class="contato-card">
+            <div class="contato-icon">✉️</div>
+            <div class="contato-card-text"><h4>E-mail</h4><p>contato@growthcompany.com.br</p></div>
+          </a>
+        </div>
+      </div>
+      <div class="form-box">
+        <h3>Solicitar Diagnóstico</h3>
+        <p>Preencha os dados abaixo e entraremos em contato em até 24 horas.</p>
+        <div class="form-row">
+          <div class="form-group"><label>Nome</label><input type="text" placeholder="Seu nome completo"></div>
+          <div class="form-group"><label>WhatsApp</label><input type="tel" placeholder="(00) 9 0000-0000"></div>
+        </div>
+        <div class="form-group"><label>Nome da empresa</label><input type="text" placeholder="Nome do seu negócio"></div>
+        <div class="form-group">
+          <label>Qual é o maior desafio?</label>
+          <select>
+            <option value="">Selecione uma área</option>
+            <option>Atrair mais clientes</option>
+            <option>Controle financeiro</option>
+            <option>Vendas online</option>
+            <option>Presença nas redes sociais</option>
+            <option>Gestão de estoque</option>
+            <option>Licitações públicas</option>
+            <option>Todos os anteriores</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Mensagem (opcional)</label><textarea rows="3" placeholder="Conte um pouco mais sobre o seu negócio..."></textarea></div>
+        <button class="form-submit">Quero meu diagnóstico gratuito →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GROWTH COMPANY</div>
+  <p>Crescemos Negócios. Transformamos Resultados.</p>
+  <p style="margin-top:0.5rem">© 2025 Growth Company · Todos os direitos reservados · growthcompany.com.br</p>
+</footer>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+document.querySelectorAll('.mobile-menu a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = 'translateY(0)'; }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.founder-card, .step, .pacote, .contato-card, .cap-item').forEach(el => {
+  el.style.opacity = 0; el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
